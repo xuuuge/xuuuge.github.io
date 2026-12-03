@@ -1,2 +1,1 @@
-// Filled with the deployed Worker origin when family sync is available.
-window.FEEDING_SYNC_ORIGIN = '';
+window.FEEDING_SYNC_ORIGIN = 'https://baby-feeding-family-sync.hollow-knight-qa-reports.workers.dev';
