@@ -1,209 +1,257 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ef"><meta name="description" content="6 月龄宝宝 30 天辅食菜单，包含食材份量、做法与每日完成记录。"><title>30 天辅食手记</title><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f5ef"><meta name="description" content="6 月龄宝宝 30 天辅食菜单，包含食材份量、做法与每日完成记录。"><title>30 天辅食手记</title><link rel="stylesheet" href="./style.css"><script defer src="./sync-config.js"></script><script defer src="./app.js"></script></head>
 <body><div class="wrap">
 <header><div class="brand"><span class="bowl" aria-hidden="true"></span>家庭喂养手册</div><a href="#guide">喂养指南</a></header>
-<main><div class="hero"><div><div class="eyebrow">6 月龄宝宝</div><h1>30 天辅食手记</h1></div><p>从吃过 3 天米粉后的下一顿开始。<br>每天一份菜单，吃完勾选记录。</p></div>
-<div class="layout"><aside id="navigator" hidden><div class="aside-title"><h2>每日进度</h2><span id="counter" role="status"></span></div><progress value="0" max="30" aria-label="30 天完成进度"></progress>
-<nav class="days" aria-label="选择计划天数"><button type="button" data-select="1" aria-controls="meal-1" aria-label="第 1 天">01</button><button type="button" data-select="2" aria-controls="meal-2" aria-label="第 2 天">02</button><button type="button" data-select="3" aria-controls="meal-3" aria-label="第 3 天">03</button><button type="button" data-select="4" aria-controls="meal-4" aria-label="第 4 天">04</button><button type="button" data-select="5" aria-controls="meal-5" aria-label="第 5 天">05</button><button type="button" data-select="6" aria-controls="meal-6" aria-label="第 6 天">06</button><button type="button" data-select="7" aria-controls="meal-7" aria-label="第 7 天">07</button><button type="button" data-select="8" aria-controls="meal-8" aria-label="第 8 天">08</button><button type="button" data-select="9" aria-controls="meal-9" aria-label="第 9 天">09</button><button type="button" data-select="10" aria-controls="meal-10" aria-label="第 10 天">10</button><button type="button" data-select="11" aria-controls="meal-11" aria-label="第 11 天">11</button><button type="button" data-select="12" aria-controls="meal-12" aria-label="第 12 天">12</button><button type="button" data-select="13" aria-controls="meal-13" aria-label="第 13 天">13</button><button type="button" data-select="14" aria-controls="meal-14" aria-label="第 14 天">14</button><button type="button" data-select="15" aria-controls="meal-15" aria-label="第 15 天">15</button><button type="button" data-select="16" aria-controls="meal-16" aria-label="第 16 天">16</button><button type="button" data-select="17" aria-controls="meal-17" aria-label="第 17 天">17</button><button type="button" data-select="18" aria-controls="meal-18" aria-label="第 18 天">18</button><button type="button" data-select="19" aria-controls="meal-19" aria-label="第 19 天">19</button><button type="button" data-select="20" aria-controls="meal-20" aria-label="第 20 天">20</button><button type="button" data-select="21" aria-controls="meal-21" aria-label="第 21 天">21</button><button type="button" data-select="22" aria-controls="meal-22" aria-label="第 22 天">22</button><button type="button" data-select="23" aria-controls="meal-23" aria-label="第 23 天">23</button><button type="button" data-select="24" aria-controls="meal-24" aria-label="第 24 天">24</button><button type="button" data-select="25" aria-controls="meal-25" aria-label="第 25 天">25</button><button type="button" data-select="26" aria-controls="meal-26" aria-label="第 26 天">26</button><button type="button" data-select="27" aria-controls="meal-27" aria-label="第 27 天">27</button><button type="button" data-select="28" aria-controls="meal-28" aria-label="第 28 天">28</button><button type="button" data-select="29" aria-controls="meal-29" aria-label="第 29 天">29</button><button type="button" data-select="30" aria-controls="meal-30" aria-label="第 30 天">30</button></nav><p class="legend"><i></i>当前菜单 <i></i>已完成</p>
-<p class="hint" id="save-hint">打勾记录保存在当前浏览器。</p><button id="share" type="button" class="link-button">分享当前进度</button><div id="share-box" hidden><label for="share-url">复制链接给家人</label><input id="share-url" readonly></div><div id="import-box" hidden><p id="import-label"></p><button id="import" type="button">合并到我的进度</button> <button id="dismiss" type="button">忽略</button></div><div id="notice" role="status"></div></aside>
+<main><div class="hero"><div><div class="eyebrow">6 月龄宝宝</div><h1>30 天辅食手记</h1></div><p>从吃过 3 天米粉后的下一顿开始。<br>每天吃完打勾，记录喜好与反应。</p></div>
+<div class="layout"><aside id="navigator" hidden><div class="aside-title"><h2>每日进度</h2><span id="counter" role="status"></span></div><progress value="0" max="30" aria-label="前 30 天完成进度"></progress>
+<nav class="days" aria-label="选择计划天数"><button type="button" data-select="1" aria-controls="meal-1" aria-label="第 1 天">01</button><button type="button" data-select="2" aria-controls="meal-2" aria-label="第 2 天">02</button><button type="button" data-select="3" aria-controls="meal-3" aria-label="第 3 天">03</button><button type="button" data-select="4" aria-controls="meal-4" aria-label="第 4 天">04</button><button type="button" data-select="5" aria-controls="meal-5" aria-label="第 5 天">05</button><button type="button" data-select="6" aria-controls="meal-6" aria-label="第 6 天">06</button><button type="button" data-select="7" aria-controls="meal-7" aria-label="第 7 天">07</button><button type="button" data-select="8" aria-controls="meal-8" aria-label="第 8 天">08</button><button type="button" data-select="9" aria-controls="meal-9" aria-label="第 9 天">09</button><button type="button" data-select="10" aria-controls="meal-10" aria-label="第 10 天">10</button><button type="button" data-select="11" aria-controls="meal-11" aria-label="第 11 天">11</button><button type="button" data-select="12" aria-controls="meal-12" aria-label="第 12 天">12</button><button type="button" data-select="13" aria-controls="meal-13" aria-label="第 13 天">13</button><button type="button" data-select="14" aria-controls="meal-14" aria-label="第 14 天">14</button><button type="button" data-select="15" aria-controls="meal-15" aria-label="第 15 天">15</button><button type="button" data-select="16" aria-controls="meal-16" aria-label="第 16 天">16</button><button type="button" data-select="17" aria-controls="meal-17" aria-label="第 17 天">17</button><button type="button" data-select="18" aria-controls="meal-18" aria-label="第 18 天">18</button><button type="button" data-select="19" aria-controls="meal-19" aria-label="第 19 天">19</button><button type="button" data-select="20" aria-controls="meal-20" aria-label="第 20 天">20</button><button type="button" data-select="21" aria-controls="meal-21" aria-label="第 21 天">21</button><button type="button" data-select="22" aria-controls="meal-22" aria-label="第 22 天">22</button><button type="button" data-select="23" aria-controls="meal-23" aria-label="第 23 天">23</button><button type="button" data-select="24" aria-controls="meal-24" aria-label="第 24 天">24</button><button type="button" data-select="25" aria-controls="meal-25" aria-label="第 25 天">25</button><button type="button" data-select="26" aria-controls="meal-26" aria-label="第 26 天">26</button><button type="button" data-select="27" aria-controls="meal-27" aria-label="第 27 天">27</button><button type="button" data-select="28" aria-controls="meal-28" aria-label="第 28 天">28</button><button type="button" data-select="29" aria-controls="meal-29" aria-label="第 29 天">29</button><button type="button" data-select="30" aria-controls="meal-30" aria-label="第 30 天">30</button><button type="button" data-select="31" aria-controls="meal-31" aria-label="第 31 天">31</button></nav><small>第 31 天衔接小麦的第三次试吃。</small><p class="legend"><i></i>当前菜单 <i></i>已完成</p>
+<div class="account">
+<strong id="member">本机记录</strong><p id="sync-status" role="status">勾选与食物记录保存在当前浏览器。</p>
+<details id="login-panel"><summary>家庭登录与同步</summary>
+<div id="signed-out"><label>家人称呼<input id="nickname" maxlength="32" autocomplete="nickname" placeholder="例如：妈妈"></label>
+<button type="button" id="create">创建家庭记录</button><button id="join" hidden>接受家庭邀请</button>
+<label>已有个人登录码<input id="login-key" type="password" autocomplete="off"></label><button id="login">用登录码登录</button></div>
+<div id="signed-in" hidden><button id="invite">邀请家人</button><button id="backup">保存我的登录码</button><button id="logout">退出登录</button></div>
+<p id="account-status" role="status"></p><label id="copy-panel" hidden><span id="copy-label"></span><input id="copy-value" readonly><button id="copy">复制</button></label></details>
+<p id="legacy" hidden></p></div></aside>
 <section class="menu" aria-label="每日菜单"><article class="meal first" id="meal-1" data-day="1">
 <div class="meal-top"><span>第 <b>01</b> 天</span><span class="weight">备餐约 18–25 g</span></div>
 <h2>初尝猪肉</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3–4</td><td>15–20</td></tr><tr><th scope="row">猪肉泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3–4</td><td>15–20</td></tr><tr><th scope="row">猪肉泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
 <h3>做法与观察</h3><p>猪里脊去筋、煮透，加少量温水打细。这顿先备 ½–1 平茶匙，取一点拌进一小口米糊，愿意吃再继续。若一次做几顿，喂前用干净餐具分装。纯肉泥及时冷藏，1 天内用完。给第 3 天留的那份及时冷冻。宝宝碗里吃剩的倒掉。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="1"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="1"><span>第 1 天已完成</span></label>
 </article><article class="meal" id="meal-2" data-day="2">
 <div class="meal-top"><span>第 <b>02</b> 天</span><span class="weight">备餐约 20–30 g</span></div>
 <h2>米糊、猪肉</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3–4</td><td>15–20</td></tr><tr><th scope="row">猪肉泥</th><td>1–2</td><td>5–10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>前一天吃得顺利再加量。</p>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3–4</td><td>15–20</td></tr><tr><th scope="row">猪肉泥</th><td>1–2</td><td>5–10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>猪肉第 2 天。前一天吃得顺利再加量。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="2"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="2"><span>第 2 天已完成</span></label>
 </article><article class="meal" id="meal-3" data-day="3">
 <div class="meal-top"><span>第 <b>03</b> 天</span><span class="weight">备餐约 30 g</span></div>
 <h2>米糊、猪肉</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>继续喂细泥。</p>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>猪肉第 3 天。继续喂细泥。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="3"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="3"><span>第 3 天已完成</span></label>
 </article><article class="meal first" id="meal-4" data-day="4">
 <div class="meal-top"><span>第 <b>04</b> 天</span><span class="weight">备餐约 21 g</span></div>
-<h2>初尝鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">全熟鸡蛋</th><td>¼</td><td>0.8</td></tr></tbody></table>
-<h3>做法与观察</h3><p>蛋白和蛋黄都煮到凝固，一起压细，取少量拌进一小口米糊。白天喂，重点观察 2 小时。</p>
+<h2>初尝全熟蛋黄</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">全熟蛋黄</th><td>1 g</td><td>1</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>将鸡蛋煮至蛋白和蛋黄完全凝固。取出蛋黄，称 1 g，压细拌进一小口熟悉的米糊。白天用勺喂，前 2 小时重点观察，之后也留意症状。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="4"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="4"><span>第 4 天已完成</span></label>
-</article><article class="meal" id="meal-5" data-day="5">
-<div class="meal-top"><span>第 <b>05</b> 天</span><span class="weight">备餐约 32 g</span></div>
-<h2>米糊、猪肉、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>½</td><td>1.5</td></tr></tbody></table>
-<h3>做法与观察</h3><p>第 4 天吃蛋无反应，可加到半茶匙。若吃蛋后起过风团等，今天只喂熟悉的米糊和猪肉，等儿科指导后再试蛋。</p>
+</article><article class="meal first" id="meal-5" data-day="5">
+<div class="meal-top"><span>第 <b>05</b> 天</span><span class="weight">备餐约 21 g</span></div>
+<h2>初尝全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">全熟全蛋</th><td>¼</td><td>0.8</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>宝宝吃蛋黄后至今无疑似反应时，把煮至完全凝固的蛋白与蛋黄一起压细，取 ¼ 平茶匙拌一小口米糊。选白天喂，前 2 小时重点观察，之后也留意症状。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="5"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="5"><span>第 5 天已完成</span></label>
 </article><article class="meal" id="meal-6" data-day="6">
-<div class="meal-top"><span>第 <b>06</b> 天</span><span class="weight">备餐约 30 g</span></div>
-<h2>米糊、猪肉</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>吃熟悉的食材。</p>
+<div class="meal-top"><span>第 <b>06</b> 天</span><span class="weight">备餐约 32 g</span></div>
+<h2>米糊、猪肉、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟全蛋</th><td>½</td><td>1.5</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>全蛋第 2 天。昨天吃后无异常且愿意吃，可试 ½ 平茶匙，也可以维持上次的量。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="6"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="6"><span>第 6 天已完成</span></label>
-</article><article class="meal first" id="meal-7" data-day="7">
-<div class="meal-top"><span>第 <b>07</b> 天</span><span class="weight">备餐约 21 g</span></div>
-<h2>初尝花生</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">顺滑花生酱</th><td>¼</td><td>1.3</td></tr></tbody></table>
-<h3>做法与观察</h3><p>用约 1 茶匙温水搅开，再拌进一小口米糊。仍黏就再加一点水。白天用勺喂，观察 2 小时。如果之前吃蛋有疑似反应，试花生前先问儿科。</p>
+</article><article class="meal" id="meal-7" data-day="7">
+<div class="meal-top"><span>第 <b>07</b> 天</span><span class="weight">备餐约 33 g</span></div>
+<h2>米糊、猪肉、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟全蛋</th><td>1</td><td>3</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>全蛋第 3 天。前一天顺利，可按食欲给到 1 平茶匙。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="7"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="7"><span>第 7 天已完成</span></label>
-</article><article class="meal" id="meal-8" data-day="8">
-<div class="meal-top"><span>第 <b>08</b> 天</span><span class="weight">备餐约 33 g</span></div>
-<h2>米糊、猪肉、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>½</td><td>2.6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>上次无反应再加量。花生酱仍要调稀。</p>
+</article><article class="meal first" id="meal-8" data-day="8">
+<div class="meal-top"><span>第 <b>08</b> 天</span><span class="weight">备餐约 38–40 g</span></div>
+<h2>初尝西兰花</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>取花朵蒸软，压细后拌猪肉米糊。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="8"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="8"><span>第 8 天已完成</span></label>
 </article><article class="meal" id="meal-9" data-day="9">
-<div class="meal-top"><span>第 <b>09</b> 天</span><span class="weight">备餐约 38 g</span></div>
-<h2>米糊、猪肉、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>1</td><td>3</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃鸡蛋。</p>
+<div class="meal-top"><span>第 <b>09</b> 天</span><span class="weight">备餐约 33–38 g</span></div>
+<h2>米糊、西兰花、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">西兰花泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">全熟全蛋</th><td>1</td><td>3</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>西兰花第 2 天。复吃此前吃顺的全熟全蛋。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="9"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="9"><span>第 9 天已完成</span></label>
-</article><article class="meal first" id="meal-10" data-day="10">
-<div class="meal-top"><span>第 <b>10</b> 天</span><span class="weight">备餐约 38–40 g</span></div>
-<h2>初尝西兰花</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table>
-<h3>做法与观察</h3><p>取花朵蒸软，压细后拌猪肉米糊。</p>
+</article><article class="meal" id="meal-10" data-day="10">
+<div class="meal-top"><span>第 <b>10</b> 天</span><span class="weight">备餐约 45 g</span></div>
+<h2>米糊、猪肉、西兰花</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>西兰花第 3 天。蒸软压细后拌入熟悉的猪肉米糊。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="10"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="10"><span>第 10 天已完成</span></label>
-</article><article class="meal" id="meal-11" data-day="11">
-<div class="meal-top"><span>第 <b>11</b> 天</span><span class="weight">备餐约 36–41 g</span></div>
-<h2>米糊、西兰花、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">西兰花泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃鸡蛋。</p>
+</article><article class="meal first" id="meal-11" data-day="11">
+<div class="meal-top"><span>第 <b>11</b> 天</span><span class="weight">备餐约 21 g</span></div>
+<h2>初尝花生</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">顺滑花生酱</th><td>¼</td><td>1.3</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>取 ¼ 平茶匙顺滑花生原酱（约 1.3 g），用约 1 平茶匙温水搅开。仍黏就再加一点水，搅至顺滑、不黏成团，再拌进一小口熟悉的米糊或西兰花泥。白天用勺喂，观察 2 小时。如果之前吃蛋有疑似反应，试花生前先问儿科。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="11"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="11"><span>第 11 天已完成</span></label>
 </article><article class="meal" id="meal-12" data-day="12">
-<div class="meal-top"><span>第 <b>12</b> 天</span><span class="weight">备餐约 50 g</span></div>
-<h2>米糊、猪肉、西兰花、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table>
-<h3>做法与观察</h3><p>花生酱调稀后再喂。</p>
+<div class="meal-top"><span>第 <b>12</b> 天</span><span class="weight">备餐约 33 g</span></div>
+<h2>米糊、猪肉、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>4</td><td>20</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>½</td><td>2.6</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>花生第 2 天。上次无反应再加量。花生酱仍要调稀。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="12"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="12"><span>第 12 天已完成</span></label>
-</article><article class="meal first" id="meal-13" data-day="13">
-<div class="meal-top"><span>第 <b>13</b> 天</span><span class="weight">备餐约 35 g</span></div>
-<h2>初尝燕麦</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3</td><td>15</td></tr><tr><th scope="row">燕麦糊</th><td>2</td><td>10</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>先试一小口调好的燕麦糊，再喂熟悉的食材。</p>
+</article><article class="meal" id="meal-13" data-day="13">
+<div class="meal-top"><span>第 <b>13</b> 天</span><span class="weight">备餐约 38 g</span></div>
+<h2>米糊、猪肉、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>½</td><td>2.6</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>花生第 3 天。花生原酱先调稀，再拌进熟悉的米糊。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="13"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="13"><span>第 13 天已完成</span></label>
-</article><article class="meal" id="meal-14" data-day="14">
-<div class="meal-top"><span>第 <b>14</b> 天</span><span class="weight">备餐约 41 g</span></div>
-<h2>燕麦糊、西兰花、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>5</td><td>25</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>燕麦吃得顺利，今天可以用燕麦糊做主食。</p>
+</article><article class="meal first" id="meal-14" data-day="14">
+<div class="meal-top"><span>第 <b>14</b> 天</span><span class="weight">备餐约 35 g</span></div>
+<h2>初尝燕麦</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>3</td><td>15</td></tr><tr><th scope="row">燕麦糊</th><td>2</td><td>10</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>先试一小口调好的燕麦糊，再喂熟悉的食材。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="14"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="14"><span>第 14 天已完成</span></label>
 </article><article class="meal" id="meal-15" data-day="15">
-<div class="meal-top"><span>第 <b>15</b> 天</span><span class="weight">备餐约 40 g</span></div>
-<h2>燕麦糊、猪肉、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table>
-<h3>做法与观察</h3><p>花生酱调稀后再喂。</p>
+<div class="meal-top"><span>第 <b>15</b> 天</span><span class="weight">备餐约 38 g</span></div>
+<h2>燕麦糊、西兰花、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>5</td><td>25</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟全蛋</th><td>1</td><td>3</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>燕麦第 2 天。燕麦吃得顺利，今天可以用燕麦糊做主食。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="15"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="15"><span>第 15 天已完成</span></label>
-</article><article class="meal first" id="meal-16" data-day="16">
-<div class="meal-top"><span>第 <b>16</b> 天</span><span class="weight">备餐约 38 g</span></div>
-<h2>初尝三文鱼</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">三文鱼泥</th><td>½</td><td>2.5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>蒸透、去皮、仔细挑净刺，压细拌进一小口米糊。白天喂，观察 2 小时。</p>
+</article><article class="meal" id="meal-16" data-day="16">
+<div class="meal-top"><span>第 <b>16</b> 天</span><span class="weight">备餐约 40 g</span></div>
+<h2>燕麦糊、猪肉、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>5</td><td>25</td></tr><tr><th scope="row">猪肉泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>燕麦第 3 天。花生酱调稀后复吃。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="16"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="16"><span>第 16 天已完成</span></label>
-</article><article class="meal" id="meal-17" data-day="17">
-<div class="meal-top"><span>第 <b>17</b> 天</span><span class="weight">备餐约 45 g</span></div>
-<h2>燕麦糊、三文鱼、西兰花</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">三文鱼泥</th><td>1</td><td>5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>上次无反应再加鱼量，每次都检查鱼刺。</p>
+</article><article class="meal first" id="meal-17" data-day="17">
+<div class="meal-top"><span>第 <b>17</b> 天</span><span class="weight">备餐约 38 g</span></div>
+<h2>初尝三文鱼</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>5</td><td>25</td></tr><tr><th scope="row">三文鱼泥</th><td>½</td><td>2.5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>蒸透、去皮、仔细挑净刺，压细拌进一小口米糊。白天喂，观察 2 小时。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="17"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="17"><span>第 17 天已完成</span></label>
 </article><article class="meal" id="meal-18" data-day="18">
-<div class="meal-top"><span>第 <b>18</b> 天</span><span class="weight">备餐约 46–51 g</span></div>
-<h2>燕麦糊、猪肉、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃鸡蛋。</p>
+<div class="meal-top"><span>第 <b>18</b> 天</span><span class="weight">备餐约 45 g</span></div>
+<h2>燕麦糊、三文鱼、西兰花</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">三文鱼泥</th><td>1</td><td>5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>三文鱼第 2 天。上次无反应再加鱼量，每次都检查鱼刺。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="18"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="18"><span>第 18 天已完成</span></label>
-</article><article class="meal first" id="meal-19" data-day="19">
-<div class="meal-top"><span>第 <b>19</b> 天</span><span class="weight">备餐约 43–50 g</span></div>
-<h2>初尝南瓜</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">南瓜泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table>
-<h3>做法与观察</h3><p>去皮去籽，蒸到叉子能轻易压烂。宝宝若已能轻松吞下细泥，用叉子压这 ½–1 平茶匙南瓜，留一点一抿就散的软颗粒。还在适应时就压细。</p>
+</article><article class="meal" id="meal-19" data-day="19">
+<div class="meal-top"><span>第 <b>19</b> 天</span><span class="weight">备餐约 51–61 g</span></div>
+<h2>燕麦糊、猪肉、全熟全蛋、三文鱼</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">全熟全蛋</th><td>2</td><td>6</td></tr><tr><th scope="row">三文鱼泥</th><td>1–2</td><td>5–10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>三文鱼第 3 天。仔细挑净刺再压细，也可以复吃已吃顺的全熟全蛋。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="19"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="19"><span>第 19 天已完成</span></label>
-</article><article class="meal" id="meal-20" data-day="20">
-<div class="meal-top"><span>第 <b>20</b> 天</span><span class="weight">备餐约 50–60 g</span></div>
-<h2>米糊、猪肉、南瓜、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">南瓜泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table>
-<h3>做法与观察</h3><p>花生酱调稀后再喂。</p>
+</article><article class="meal first" id="meal-20" data-day="20">
+<div class="meal-top"><span>第 <b>20</b> 天</span><span class="weight">备餐约 43–50 g</span></div>
+<h2>初尝南瓜</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">南瓜泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>去皮去籽，蒸到叉子能轻易压烂。宝宝若已能轻松吞下细泥，用叉子压这 ½–1 平茶匙南瓜，留一点一抿就散的软颗粒。还在适应时就压细。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="20"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="20"><span>第 20 天已完成</span></label>
 </article><article class="meal" id="meal-21" data-day="21">
-<div class="meal-top"><span>第 <b>21</b> 天</span><span class="weight">备餐约 50 g</span></div>
-<h2>燕麦糊、三文鱼、南瓜</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">三文鱼泥</th><td>2</td><td>10</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃三文鱼，挑净刺再压泥。</p>
+<div class="meal-top"><span>第 <b>21</b> 天</span><span class="weight">备餐约 50–60 g</span></div>
+<h2>米糊、猪肉、南瓜、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">南瓜泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>南瓜第 2 天。花生酱调稀后再喂。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="21"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="21"><span>第 21 天已完成</span></label>
-</article><article class="meal first" id="meal-22" data-day="22">
-<div class="meal-top"><span>第 <b>22</b> 天</span><span class="weight">备餐约 53–58 g</span></div>
-<h2>初尝大豆</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">嫩豆腐泥</th><td>½</td><td>2.5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>用原味嫩豆腐，加热透后压细，拌进一小口熟悉的燕麦糊。白天喂，观察 2 小时。</p>
+</article><article class="meal" id="meal-22" data-day="22">
+<div class="meal-top"><span>第 <b>22</b> 天</span><span class="weight">备餐约 50 g</span></div>
+<h2>燕麦糊、三文鱼、南瓜</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">三文鱼泥</th><td>2</td><td>10</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>南瓜第 3 天。复吃三文鱼，挑净刺再压泥。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="22"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="22"><span>第 22 天已完成</span></label>
-</article><article class="meal" id="meal-23" data-day="23">
-<div class="meal-top"><span>第 <b>23</b> 天</span><span class="weight">备餐约 51 g</span></div>
-<h2>米糊、嫩豆腐、南瓜、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>6</td><td>30</td></tr><tr><th scope="row">嫩豆腐泥</th><td>1</td><td>5</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>豆腐无反应再加量，同时复吃鸡蛋。</p>
+</article><article class="meal first" id="meal-23" data-day="23">
+<div class="meal-top"><span>第 <b>23</b> 天</span><span class="weight">备餐约 53–58 g</span></div>
+<h2>初尝大豆</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>6</td><td>30</td></tr><tr><th scope="row">猪肉泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">嫩豆腐泥</th><td>½</td><td>2.5</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>用原味嫩豆腐，加热透后压细，拌进一小口熟悉的燕麦糊。白天喂，观察 2 小时。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="23"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="23"><span>第 23 天已完成</span></label>
 </article><article class="meal" id="meal-24" data-day="24">
-<div class="meal-top"><span>第 <b>24</b> 天</span><span class="weight">备餐约 60 g</span></div>
-<h2>燕麦糊、嫩豆腐、三文鱼、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">嫩豆腐泥</th><td>2</td><td>10</td></tr><tr><th scope="row">三文鱼泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table>
-<h3>做法与观察</h3><p>用少量燕麦糊把花生酱调稀，可分两次喂。</p>
+<div class="meal-top"><span>第 <b>24</b> 天</span><span class="weight">备餐约 51 g</span></div>
+<h2>米糊、嫩豆腐、南瓜、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>6</td><td>30</td></tr><tr><th scope="row">嫩豆腐泥</th><td>1</td><td>5</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟全蛋</th><td>2</td><td>6</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>大豆第 2 天。豆腐无反应再加量，同时复吃此前吃顺的全熟全蛋。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="24"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="24"><span>第 24 天已完成</span></label>
-</article><article class="meal first" id="meal-25" data-day="25">
-<div class="meal-top"><span>第 <b>25</b> 天</span><span class="weight">备餐约 63–65 g</span></div>
-<h2>初尝梨</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table>
-<h3>做法与观察</h3><p>去皮去核，蒸软，用叉子压到宝宝吃得顺的粗细，再用勺喂。</p>
+</article><article class="meal" id="meal-25" data-day="25">
+<div class="meal-top"><span>第 <b>25</b> 天</span><span class="weight">备餐约 60 g</span></div>
+<h2>燕麦糊、嫩豆腐、三文鱼、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">嫩豆腐泥</th><td>2</td><td>10</td></tr><tr><th scope="row">三文鱼泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>大豆第 3 天。先用温水把花生酱搅至顺滑、不黏成团，再拌进燕麦糊。可分两次喂。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="25"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="25"><span>第 25 天已完成</span></label>
-</article><article class="meal" id="meal-26" data-day="26">
-<div class="meal-top"><span>第 <b>26</b> 天</span><span class="weight">备餐约 60–70 g</span></div>
-<h2>米糊、三文鱼、西兰花、梨</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">三文鱼泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>1–2</td><td>5–10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃鱼和梨。</p>
+</article><article class="meal first" id="meal-26" data-day="26">
+<div class="meal-top"><span>第 <b>26</b> 天</span><span class="weight">备餐约 63–65 g</span></div>
+<h2>初尝梨</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>½–1</td><td>2.5–5</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>去皮去核，蒸软，用叉子压到宝宝吃得顺的粗细，再用勺喂。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="26"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="26"><span>第 26 天已完成</span></label>
 </article><article class="meal" id="meal-27" data-day="27">
-<div class="meal-top"><span>第 <b>27</b> 天</span><span class="weight">备餐约 76 g</span></div>
-<h2>米糊、猪肉、南瓜、梨、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃鸡蛋，可以把当天食材拆成两次。</p>
+<div class="meal-top"><span>第 <b>27</b> 天</span><span class="weight">备餐约 60–70 g</span></div>
+<h2>米糊、三文鱼、西兰花、梨</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">三文鱼泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">西兰花泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>1–2</td><td>5–10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>梨第 2 天。复吃鱼和梨。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="27"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="27"><span>第 27 天已完成</span></label>
-</article><article class="meal first" id="meal-28" data-day="28">
-<div class="meal-top"><span>第 <b>28</b> 天</span><span class="weight">备餐约 63–65 g</span></div>
-<h2>初尝小麦</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">小麦面条泥</th><td>½–1</td><td>2.5–5</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr></tbody></table>
-<h3>做法与观察</h3><p>选无盐、无蛋的纯小麦面，煮得很软后剪碎压泥。白天先试一小口，观察 2 小时。</p>
+</article><article class="meal" id="meal-28" data-day="28">
+<div class="meal-top"><span>第 <b>28</b> 天</span><span class="weight">备餐约 76 g</span></div>
+<h2>米糊、猪肉、南瓜、梨、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr><tr><th scope="row">梨泥</th><td>2</td><td>10</td></tr><tr><th scope="row">全熟全蛋</th><td>2</td><td>6</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>梨第 3 天。复吃此前吃顺的全熟全蛋，可以把当天食材拆成两次。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="28"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="28"><span>第 28 天已完成</span></label>
-</article><article class="meal" id="meal-29" data-day="29">
-<div class="meal-top"><span>第 <b>29</b> 天</span><span class="weight">备餐约 65–75 g</span></div>
-<h2>米糊、小麦面条、三文鱼、梨、花生酱</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">小麦面条泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">三文鱼泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">梨泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table>
-<h3>做法与观察</h3><p>小麦无反应再加量。花生酱调稀，可分两次喂。</p>
+</article><article class="meal first" id="meal-29" data-day="29">
+<div class="meal-top"><span>第 <b>29</b> 天</span><span class="weight">备餐约 63–65 g</span></div>
+<h2>初尝小麦</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>7</td><td>35</td></tr><tr><th scope="row">小麦面条泥</th><td>½–1</td><td>2.5–5</td></tr><tr><th scope="row">猪肉泥</th><td>3</td><td>15</td></tr><tr><th scope="row">南瓜泥</th><td>2</td><td>10</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>选无盐、无蛋的纯小麦面，煮得很软后剪碎压泥。白天先试一小口，观察 2 小时。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="29"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="29"><span>第 29 天已完成</span></label>
 </article><article class="meal" id="meal-30" data-day="30">
-<div class="meal-top"><span>第 <b>30</b> 天</span><span class="weight">备餐约 76–81 g</span></div>
-<h2>燕麦糊、小麦面条、嫩豆腐、西兰花、全熟鸡蛋</h2>
-<table><thead><tr><th scope="col">食材</th><th scope="col">平茶匙</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>8</td><td>40</td></tr><tr><th scope="row">小麦面条泥</th><td>2</td><td>10</td></tr><tr><th scope="row">嫩豆腐泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">全熟鸡蛋</th><td>2</td><td>6</td></tr></tbody></table>
-<h3>做法与观察</h3><p>复吃小麦、豆腐和鸡蛋。当天共备 16–17 平茶匙，可分两餐。按食欲添减。</p>
+<div class="meal-top"><span>第 <b>30</b> 天</span><span class="weight">备餐约 65–75 g</span></div>
+<h2>米糊、小麦面条、三文鱼、梨、花生酱</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">米糊</th><td>7</td><td>35</td></tr><tr><th scope="row">小麦面条泥</th><td>1–2</td><td>5–10</td></tr><tr><th scope="row">三文鱼泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">梨泥</th><td>2</td><td>10</td></tr><tr><th scope="row">花生酱</th><td>1</td><td>5.2</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>小麦第 2 天。小麦无反应再加量。花生酱调稀，可分两次喂。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="30"></div></details>
 <label class="done-control" hidden><input type="checkbox" data-check="30"><span>第 30 天已完成</span></label>
+</article><article class="meal" id="meal-31" data-day="31">
+<div class="meal-top"><span>第 <b>31</b> 天</span><span class="weight">备餐约 76–81 g</span></div>
+<h2>燕麦糊、小麦面条、嫩豆腐、西兰花、全熟全蛋</h2>
+<table><thead><tr><th scope="col">食材</th><th scope="col">备餐量¹</th><th scope="col">约 g</th></tr></thead><tbody><tr><th scope="row">燕麦糊</th><td>8</td><td>40</td></tr><tr><th scope="row">小麦面条泥</th><td>2</td><td>10</td></tr><tr><th scope="row">嫩豆腐泥</th><td>2</td><td>10</td></tr><tr><th scope="row">西兰花泥</th><td>2–3</td><td>10–15</td></tr><tr><th scope="row">全熟全蛋</th><td>2</td><td>6</td></tr></tbody></table><small>¹ 平茶匙，蛋黄单独按 g 称。谷糊按调好后的成品量。</small>
+<h3>做法与观察</h3><p>小麦第 3 天。豆腐和全熟全蛋按已吃顺的量复吃，可按食欲分餐。</p>
+<details class="responses"><summary>记录食物喜好与反应</summary><div class="food-records" data-records="31"></div></details>
+<label class="done-control" hidden><input type="checkbox" data-check="31"><span>第 31 天已完成</span></label>
 </article><nav class="paging" aria-label="切换菜单" hidden><button id="prev">上一天</button><button id="next">下一天</button></nav></section></div>
 <section id="guide"><h2>喂养指南</h2>
+<details ><summary>新食物的三天安排</summary><div><p>除蛋黄先尝一天外，每种新食材连续安排 3 个喂养日，每天少量尝试，其他只搭配已吃过且无反应的食物。宝宝上次吃后没有疑似反应、今天状态好，才继续。可以维持上次的量，按食欲慢慢加。如果生病或没吃，等状态好再接着该段，后面的日程顺延。三天是方便家庭观察的安排。几次吃后无症状，只代表这几次的情况。</p>
+<p>第 1–3 天吃猪肉，第 4 天第一次吃蛋，先尝全熟蛋黄 <strong>1 g</strong>。到次日仍无疑似反应，第 5–7 天再单独引入全熟全蛋。第 8–10 天引入西兰花，第 11–13 天引入花生。若吃蛋黄后出现疑似反应，停喂蛋类，跳过全蛋，并按下方「首次试吃与疑似过敏」处理。</p></div></details>
 <details id="safety"><summary>首次试吃与疑似过敏怎样处理</summary><div><p>选宝宝状态好的白天，让宝宝坐直，大人在旁用勺喂。当天只加表里的一种新食物。记下食物、时间、实际吃了多少。若有症状，也记下症状和出现时间。首次吃鸡蛋、花生等常见过敏原后，前 2 小时重点观察。</p>
-<p><strong>立即拨 120（中国大陆）。</strong> 吃后突然持续咳嗽、喘鸣、哭声嘶哑、呼吸困难、舌头或喉咙肿，或宝宝突然脸色苍白、身体发软，出现其中一项就拨打，即使没有皮疹也一样。进食后反复剧烈呕吐也应立即求助，有时会在 1–4 小时后才出现。</p>
-<p><strong>停喂并联系儿科。</strong> 出现风团、唇眼肿或明显呕吐时，停喂可疑食物。后续菜单里先略去这项食材，等儿科指导后再试。等待期间若出现上面的急症表现，立即拨 120。</p>
-<p><a href="https://www.allergy.org.au/images/pc/ASCIA_PC_Allergic_Reactions_Signs_Symptoms_2025.pdf" rel="noreferrer">ASCIA 过敏反应识别</a> · <a href="https://www.allergy.org.au/patients/food-other-adverse-reactions/food-protein-induced-enterocolitis-syndrome-fpies" rel="noreferrer">ASCIA 延迟性呕吐反应说明</a></p></div></details>
-<details id=""><summary>每天怎么量、怎么喂</summary><div><p>起步前，宝宝应能在支撑下坐稳、头部保持稳定，并能吞下泥糊。</p><p>用 <strong>5 mL 标准量勺</strong>，每勺刮平。谷粉调成糊后量，肉、鱼、蔬果、豆腐和面条煮熟处理后量。全熟鸡蛋压碎后量，花生酱量原酱后再调稀。米粉和燕麦粉选原味、单一谷物、强化铁的婴儿谷粉。</p>
-<p>每日菜单列出了备餐总重和每种食材的参考克数。湿糊和泥暂按每平茶匙约 5 g 粗估，全熟碎蛋松装约 3 g，顺滑花生原酱约 5.2 g。加水多少、颗粒粗细和装勺松紧都会影响重量。总重取整，不含另加的花生酱调稀水。想知道自家这碗有多重，把空碗放在厨房秤上归零，再按表舀入即可。首次的 ¼ 平茶匙直接用量勺更方便。<a href="https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=130" rel="noreferrer">熟蛋体积与重量</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/nutrient-value-some-common-foods-2008.html" rel="noreferrer">花生酱体积与重量</a></p>
+<p><strong>立即拨 120（中国大陆）。</strong> 吃后突然持续咳嗽、喘鸣、哭声嘶哑、呼吸困难、舌头或喉咙肿，或宝宝突然脸色苍白、身体发软，出现其中一项就拨打，即使没有皮疹也一样。如果进食后短时间内出现风团或嘴唇肿，同时又出现呕吐，即使呼吸看起来正常，也要立即拨 120。进食后反复剧烈呕吐也应立即求助，有时会在 1–4 小时后才出现。</p>
+<p><strong>停喂并联系儿科。</strong> 若仅出现少量风团、轻度唇眼肿或一次明显呕吐，宝宝没有上述急症表现，先停喂可疑食物，联系儿科。后续菜单里先略去这项食材，等儿科指导后再试。等待期间若出现上面的急症表现，立即拨 120。</p>
+<p><a href="https://www.foodallergy.org/sites/default/files/2025-08/ECP-FAAP_Plan_English_8_13_25.pdf#page=1" rel="noreferrer">食物过敏急救行动表</a> · <a href="https://www.allergy.org.au/images/pc/ASCIA_PC_Allergic_Reactions_Signs_Symptoms_2025.pdf" rel="noreferrer">ASCIA 过敏反应识别</a> · <a href="https://www.allergy.org.au/patients/food-other-adverse-reactions/food-protein-induced-enterocolitis-syndrome-fpies" rel="noreferrer">ASCIA 延迟性呕吐反应说明</a></p></div></details>
+<details ><summary>每天怎么量、怎么喂</summary><div><p>起步前，宝宝应能在支撑下坐稳、头部保持稳定，并能吞下泥糊。</p><p><strong>蛋黄按克称</strong>：煮熟分离后、拌入米糊前称重。其他食材用 <strong>5 mL 标准量勺</strong>，每勺刮平。<strong>米糊、燕麦糊均按加水或即饮配方奶搅拌后的成品量取并称重。</strong> 例如 4 平茶匙成品米糊约 20 g，其中已含液体。干粉用量按包装冲调比例另算。肉、鱼、蔬果、豆腐和面条煮熟处理后量。全熟鸡蛋压碎后量，花生酱量原酱后再调稀。米粉和燕麦粉选原味、单一谷物、强化铁的婴儿谷粉。</p>
+<p>每日菜单列出了备餐总重和每种食材的参考克数。湿糊和泥暂按每平茶匙约 5 g 粗估，全熟碎蛋松装约 3 g，顺滑花生原酱约 5.2 g。加水多少、颗粒粗细和装勺松紧都会影响重量。总重取整，不含另加的花生酱调稀水。想知道自家这碗有多重，把空碗放在厨房秤上归零，再按表舀入即可。全蛋和花生酱首次的 ¼ 平茶匙直接用量勺更方便。<a href="https://food-nutrition.canada.ca/cnf-fce/serving-portion?id=130" rel="noreferrer">熟蛋体积与重量</a> · <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/nutrient-value-some-common-foods-2008.html" rel="noreferrer">花生酱体积与重量</a></p>
+<p><strong>如果用花生粉。</strong> 选配料只有花生、可直接食用的细粉。表中花生酱的匙数和克数都按原酱估算。用粉时看产品标签，按每份所含的花生蛋白量换算，再充分拌进湿糊。标签不足以换算时，可直接选用表中列的顺滑原酱。<a href="https://www.niaid.nih.gov/sites/default/files/addendum_guidelines_peanut_appx_d.pdf" rel="noreferrer">美国 NIAID 花生喂养与制备说明</a></p>
 <p>每天先喂一次，米糊沿用宝宝习惯的量。吃顺后可逐渐增加到每天两餐，按食欲分配。宝宝主动张嘴还想吃，就添一些已吃过且无反应的食物。转头或闭嘴就停。</p></div></details>
-<details id=""><summary>即饮配方奶与铁摄入</summary><div><p><strong>即饮配方奶。</strong> 按饥饱信号照常喂，直接倒出，不加水稀释。拌谷粉时，倒少量干净的奶到碗里现拌，吃剩的倒掉。未接触口水的开封原液按包装冷藏和使用。</p>
+<details ><summary>即饮配方奶与铁摄入</summary><div><p><strong>即饮配方奶。</strong> 按饥饱信号照常喂，直接倒出，不加水稀释。拌谷粉时，倒少量干净的奶到碗里现拌，吃剩的倒掉。未接触口水的开封原液按包装冷藏和使用。</p>
 <p><strong>牛奶蛋白。</strong> 若一直喝的是普通牛奶蛋白配方并耐受，宝宝已在日常摄入牛奶蛋白。若是水解、氨基酸或其他蛋白来源的配方，需根据产品类型判断。</p>
 <p><strong>想估算每天吃进多少铁，</strong> 记下即饮奶标签上的铁含量和 24 小时实际奶量，再对照谷粉标签记录实际吃下的干粉量。例如一碗糊用了 10 g 干粉，拌匀后吃了一半，就按 5 g 干粉计算。表中成品糊的克数已包含液体，不能直接用于计算谷粉提供的铁。若宝宝有早产、低出生体重或近期体重增长放缓，带上出生史、近期生长曲线、产品标签和进食记录，请儿保医生评估。</p></div></details>
-<details id=""><summary>第 30 天以后的复吃安排</summary><div><p><strong>第 30 天以后。</strong> 已吃过且无反应的鸡蛋、花生、鱼、大豆、小麦等，继续各自每周至少安排一次。每次记录宝宝实际吃下的食物及反应。以后若出现疑似症状，按「疑似过敏怎样处理」的说明处理。<a href="https://www.allergy.org.au/hp/papers/infant-feeding-and-allergy-prevention" rel="noreferrer">ASCIA 婴儿喂养与过敏预防指南</a></p></div></details>
-<details id=""><summary>中外指南与研究依据</summary><div><h3>新食物的间隔与过敏原引入</h3>
-<p>中国国家卫健委建议给婴儿 2–3 天熟悉一种新食物，美国 CDC 建议新食物间隔 3–5 天。澳新 ASCIA 2026 指南建议同一餐只引入一种新的常见过敏原，开始辅食后尽早引入全熟鸡蛋和适龄质地的花生，耐受后每周至少吃一次。食谱用每 3 天一种的节奏，并把鸡蛋和花生放在第一周。两者的首尝量 ¼ 平茶匙、下次可增加到 ½ 平茶匙，取自 ASCIA 给家长的操作示例。其他食材的匙数是家庭备餐参考。</p>
+<details ><summary>第 30 天以后的复吃安排</summary><div><p><strong>第 30 天以后。</strong> 已经吃过且无疑似反应的常见过敏原，继续各自每周至少安排一次。<a href="https://www.allergy.org.au/hp/papers/infant-feeding-and-allergy-prevention" rel="noreferrer">ASCIA 婴儿喂养与过敏预防指南</a></p></div></details>
+<details ><summary>中外指南与研究依据</summary><div><h3>新食物的间隔与过敏原引入</h3>
+<p>中国国家卫健委建议给婴儿 2–3 天熟悉一种新食物，美国 CDC 建议新食物间隔 3–5 天。澳新 ASCIA 2026 指南建议同一餐只引入一种新的常见过敏原，开始辅食后尽早引入全熟鸡蛋和适龄质地的花生，耐受后每周至少吃一次。本表按家庭偏好先尝一天蛋黄 1 g，再为全熟全蛋和其余新食材各安排连续 3 个喂养日。全熟全蛋和花生酱的首尝量 ¼ 平茶匙、下次可增加到 ½ 平茶匙，取自 ASCIA 给家长的操作示例。其他食材的匙数是家庭备餐参考。</p>
 <p><a href="https://wjw.fj.gov.cn/xxgk/fgwj/gjwj/202502/t20250211_6713572.htm" rel="noreferrer">国家卫健委婴幼儿营养喂养评估指南</a>  ·  <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html" rel="noreferrer">CDC 辅食引入指南</a>  ·  <a href="https://allergy.org.au/hp/papers/infant-feeding-and-allergy-prevention" rel="noreferrer">ASCIA 2026 指南</a>  ·  <a href="https://www.allergy.org.au/images/pc/ASCIA_PC_How_to_Introduce_Solid_Foods_FAQ_2024.pdf#page=2" rel="noreferrer">ASCIA 家长首尝份量示例</a></p>
 <h3>中国婴幼儿的研究与国际试验</h3>
-<p>重庆对 1 岁以内婴儿进行口服激发的研究中，鸡蛋和牛奶是最常见的过敏食物。中国 0–5 岁全国问卷调查中，虾、禽蛋、蟹贝也常见。两项研究的年龄范围和确认方式不同。英国 LEAP 试验和日本 PETIT 试验分别研究了高风险婴儿的花生和加热鸡蛋引入。一项综述共纳入 23 项随机试验。较早引入鸡蛋与鸡蛋过敏风险降低有关（9 项试验，相对风险 0.60）。较早引入花生也与花生过敏风险降低有关（4 项试验，相对风险 0.31）。对这名已准备好吃辅食的宝宝，可以在起步阶段引入熟鸡蛋和调稀的花生酱。第 4 天和第 7 天是为了方便家人分别观察而选的日期。</p>
+<p>重庆对 1 岁以内婴儿进行口服激发的研究中，鸡蛋和牛奶是最常见的过敏食物。中国 0–5 岁全国问卷调查中，虾、禽蛋、蟹贝也常见。两项研究的年龄范围和确认方式不同。英国 LEAP 试验和日本 PETIT 试验分别研究了高风险婴儿的花生和加热鸡蛋引入。一项综述共纳入 23 项随机试验。较早引入鸡蛋与鸡蛋过敏风险降低有关（9 项试验，相对风险 0.60）。较早引入花生也与花生过敏风险降低有关（4 项试验，相对风险 0.31）。对这名已准备好吃辅食的宝宝，可以在起步阶段引入熟鸡蛋和调稀的花生酱。表中按家庭偏好先从蛋黄起步，次日仍无疑似反应时，再少量试全熟全蛋。这几项研究支持适时引入，无法据此确定蛋黄必须先吃多少克或连续几天。</p>
 <p><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1399-3038.2011.01139.x" rel="noreferrer">重庆婴儿口服激发研究</a>  ·  <a href="https://pubmed.ncbi.nlm.nih.gov/38889981/" rel="noreferrer">中国 0–5 岁全国调查</a>  ·  <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1414850" rel="noreferrer">LEAP 试验</a>  ·  <a href="https://pubmed.ncbi.nlm.nih.gov/27939035/" rel="noreferrer">PETIT 试验</a>  ·  <a href="https://jamanetwork.com/journals/jamapediatrics/fullarticle/2802512" rel="noreferrer">随机试验荟萃分析</a></p>
 <h3>营养与喂养安全</h3>
 <p>强化铁米粉和燕麦粉、瘦猪肉是表中的主要辅食铁来源，鸡蛋、鱼、豆腐和蔬果增加食物多样性。西兰花等富含维生素 C 的食物可帮助吸收非血红素铁。满 6–8 月龄可根据宝宝的进食能力，逐步从细泥糊过渡到软碎末。</p>
