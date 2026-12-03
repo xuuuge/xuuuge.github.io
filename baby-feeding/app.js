@@ -9,7 +9,8 @@ const prefix = 'feeding:plan-egg-day4:';
 const memberKey = prefix + 'member';
 const keyOf = (day, food, field) => [day, food, field].join('|');
 const records = new Map();
-const options = {liking:['喜欢','一般','不喜欢','没尝试'], reaction:['未见异常','疑似有反应','不确定']};
+const reactionChoices = ['未见异常','疑似有反应','不确定'];
+const likes = [];
 const selects = [];
 let selected = 1;
 let token = '';
@@ -47,24 +48,28 @@ function buildMenus() {
     const slot = meal.querySelector('.food-records');
     for (const head of meal.querySelectorAll('tbody th')) {
       const food = head.textContent;
+      const key = keyOf(i+1,foodKey(food),'liking');
+      const like = document.createElement('button');
+      like.type = 'button';
+      like.className = 'like';
+      like.setAttribute('aria-label', '喜欢' + food);
+      like.onclick = () => writeEntry(i+1,foodKey(food),'liking',records.get(key)==='喜欢'?'':'喜欢');
+      const previous = document.createElement('small');
+      previous.className = 'old-liking';
+      likes.push({like,previous,key});
+      head.append(like,previous);
       const line = document.createElement('div');
       line.className='food-line';
       const title=document.createElement('strong');
       title.textContent=food;
       line.append(title);
-      for(const [field,choices] of Object.entries(options)) {
-        const label=document.createElement('label');
-        label.textContent=field==='liking'?'喜爱程度':'餐后反应';
-        const select=document.createElement('select');
-        select.setAttribute('aria-label',food+' '+label.textContent);
-        select.add(new Option('未记录',''));
-        choices.forEach(v=>select.add(new Option(v,v)));
-        const key=keyOf(i+1,foodKey(food),field);
-        selects.push({select,key});
-        select.onchange=()=>writeEntry(i+1,foodKey(food),field,select.value);
-        label.append(select);
-        line.append(label);
-      }
+      const select=document.createElement('select');
+      select.setAttribute('aria-label',food+' 餐后反应');
+      select.add(new Option('未记录',''));
+      reactionChoices.forEach(v=>select.add(new Option(v,v)));
+      selects.push({select,key:keyOf(i+1,foodKey(food),'reaction')});
+      select.onchange=()=>writeEntry(i+1,foodKey(food),'reaction',select.value);
+      line.append(select);
       slot.append(line);
     }
     const note=document.createElement('small');
@@ -84,6 +89,15 @@ function render() {
     nav[i].setAttribute('aria-current',String(day===selected));
     nav[i].setAttribute('aria-label','第 '+day+' 天，'+(checked?'已完成':'未完成'));
   });
+  for(const {like,previous,key} of likes){
+    const value = records.get(key) || '';
+    const liked = value === '喜欢';
+    like.setAttribute('aria-pressed',String(liked));
+    like.textContent = liked ? '♥' : '♡';
+    like.disabled = saving || Boolean(token && !connected);
+    previous.textContent = value && !liked ? '上次记录：' + value : '';
+    previous.hidden = !previous.textContent;
+  }
   for(const {select,key} of selects){
     select.value=records.get(key)||'';
     select.disabled=saving || Boolean(token && !connected);

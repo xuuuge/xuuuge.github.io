@@ -7,3 +7,11 @@
 @media(max-width:740px){.wrap{padding:0 16px}header{min-height:50px}.hero{align-items:start;padding:20px 0 15px;display:block}.hero h1{font-size:2.65rem}.hero p{margin:7px 0 0;font-size:.92rem}.hero br{display:none}.layout{grid-template-columns:1fr;gap:12px}aside{padding:13px 15px}.days{grid-template-columns:repeat(10,1fr);gap:2px}.days button{min-height:32px;font-size:.92rem}.legend{display:none}progress{margin:6px 0 8px}.hint{display:inline-block;padding:0;border:0;margin:8px 8px 0 0}.link-button{font-size:.88rem}.meal{padding:17px 17px 16px}.meal h2{margin:9px 0}.meal h3{margin-top:14px}#guide{margin:23px 0}.paging button{padding:5px 14px}}
 @media(max-width:375px){.days{grid-template-columns:repeat(6,1fr)}}
 .account{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.account p{font-size:.9rem;margin:3px 0 7px;color:var(--quiet)}.account details div{margin:0}.account input{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff}.account label{display:block;margin:8px 0;font-size:.93rem}.account button{border:1px solid #a8b8a4;background:white;border-radius:6px;padding:8px 10px;margin:4px 3px 4px 0}.account [hidden]{display:none}.responses{margin-top:16px}.food-line{padding:8px 0;border-top:1px dotted var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7px}.food-line strong{grid-column:1/-1}.food-line label{font-size:.88rem}.food-line select{width:100%;padding:8px 3px;font:inherit;color:var(--ink);border:1px solid var(--line);background:white;border-radius:6px}.responses summary{color:var(--green)}small{font-size:.83rem;color:var(--quiet)}.days button:last-child{border-style:dashed;border-color:#b3bfae}#account-status:not(:empty){padding:6px 0}
+
+.like {min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;margin-inline-start:3px;vertical-align:middle;background:transparent;color:#526958;font:1.5rem/1 system-ui;cursor:pointer}
+.like[aria-pressed="true"] {color:#a34150}
+.like:hover {background:#f8efec}
+.like:disabled {opacity:.6}
+.old-liking {display:block;font-weight:400}
+.food-line {align-items:center}
+.food-line strong {grid-column:auto}
