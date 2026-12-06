@@ -116,11 +116,17 @@ async function refresh() {
   } catch(e) {
     if(version!==epoch)return;
     connected=false;
-    $('sync-status').textContent=e.message+' 将自动重试。';
+    const status=firstLoad ? $('load-error') : $('sync-status');
+    status.textContent=e.message+' 将自动重试。';
+    status.hidden=false;
   } finally {
     if(fetchingEpoch===version)fetchingEpoch=null;
   }
   render();
+  if(!firstLoad){
+    $('load-error').hidden=true;
+    document.documentElement.classList.remove('loading-plan');
+  }
 }
 async function writeEntry(day,food,field,value){
   if(saving || !connected)return;
