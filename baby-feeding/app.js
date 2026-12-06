@@ -5,56 +5,17 @@ const meals = [...document.querySelectorAll('.meal')];
 const nav = [...document.querySelectorAll('[data-select]')];
 const boxes = [...document.querySelectorAll('[data-check]')];
 const apiOrigin = window.FEEDING_SYNC_ORIGIN;
-const prefix = 'feeding:plan-egg-day4:';
-const accessKey = 'feeding:shared-plan:access';
-const importedKey = 'feeding:shared-plan:imported-v1';
-const keyOf = (day, food, field) => [day, food, field].join('|');
+const keyOf = (day, food, field) => [field === 'liking' ? 0 : day, food, field].join('|');
 const records = new Map();
 const reactionChoices = ['未见异常','疑似有反应','不确定'];
 const likes = [];
 const selects = [];
 let selected = 1;
-const linkKey = new URLSearchParams(location.hash.slice(1)).get('plan');
-const validKey = key => /^[a-f0-9]{64}$/.test(key || '');
-const token = validKey(linkKey) ? linkKey : stored(accessKey);
 let epoch = 0;
 let saving = false;
 let connected = false;
 let fetchingEpoch = null;
 let firstLoad = true;
-let imported = stored(importedKey) === 'yes';
-
-function stored(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-function remember(key, value) {
-  try { localStorage.setItem(key,value); } catch { /* Private link also works without storage. */ }
-}
-async function importPrevious() {
-  const previous = new Map();
-  try {
-    for (let i=0; i<localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key?.startsWith(prefix+'entry:')) continue;
-      const [day,food,field] = key.slice((prefix+'entry:').length).split('|');
-      const value = stored(key);
-      if (!value || !Number.isInteger(Number(day)) || Number(day)<1 || Number(day)>31) continue;
-      if (field==='done' ? food!=='' || !['yes','no'].includes(value)
-        : !food || !(field==='reaction' ? reactionChoices.includes(value)
-          : field==='liking' && ['喜欢','一般','不喜欢','没尝试'].includes(value))) continue;
-      previous.set(keyOf(day,food,field),{day:Number(day),food,field,value});
-    }
-    for (let day=1; day<=30; day++) {
-      const key=keyOf(day,'','done');
-      if (!previous.has(key) && stored('baby-feeding:v1:day:'+day)==='1')
-        previous.set(key,{day,food:'',field:'done',value:'yes'});
-    }
-  } catch { return; }
-  const rows=[...previous.values()];
-  for(let i=0;i<rows.length;i+=32) await api('/import',{entries:rows.slice(i,i+32)});
-  remember(importedKey,'yes');
-  imported=true;
-}
 function foodKey(food) {return food.replace('顺滑花生酱','花生酱');}
 function buildMenus() {
   meals.forEach((meal,i) => {
@@ -122,7 +83,6 @@ function render() {
 }
 async function api(path, body) {
   const headers={};
-  headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),12000);
@@ -142,14 +102,12 @@ function nextOpen() {
   selected=m?Number(m.dataset.day):1;
 }
 async function refresh() {
-  if(!validKey(token) || saving || fetchingEpoch===epoch)return;
+  if(saving || fetchingEpoch===epoch)return;
   const version=epoch;
   fetchingEpoch=version;
   try {
-    if(!imported)await importPrevious();
-    const data=await api('/state');
+    const data=await api('/v2/state');
     if(version!==epoch)return;
-    if(firstLoad)remember(accessKey,token);
     records.clear();
     data.entries.forEach(row=>records.set(keyOf(row.day,row.food,row.field),row.value));
     connected=true;
@@ -158,7 +116,7 @@ async function refresh() {
   } catch(e) {
     if(version!==epoch)return;
     connected=false;
-    $('sync-status').textContent=e.status===401?'请用专用链接打开这份手记。':e.message+' 将自动重试。';
+    $('sync-status').textContent=e.message+' 将自动重试。';
   } finally {
     if(fetchingEpoch===version)fetchingEpoch=null;
   }
@@ -171,7 +129,7 @@ async function writeEntry(day,food,field,value){
   saving=true;render();
   $('sync-status').textContent='正在同步…';
   try {
-    await api('/entry',{day,food,field,value});
+    await api('/v2/entry',{day,food,field,value});
     if(version!==epoch)return;
     records.set(key,value);
     $('sync-status').textContent='';
@@ -187,11 +145,7 @@ $('prev').onclick=()=>{selected--;render();};
 $('next').onclick=()=>{selected++;render();};
 document.querySelectorAll('#navigator,.done-control,.paging').forEach(el=>{el.hidden=false;});
 buildMenus();
-if(!validKey(token))$('sync-status').textContent='请用专用链接打开，即可勾选和记录。';
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh();},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 window.addEventListener('online',()=>refresh());
-window.addEventListener('storage',e=>{
-  if(e.key===accessKey && !validKey(token) && validKey(e.newValue))location.reload();
-});
