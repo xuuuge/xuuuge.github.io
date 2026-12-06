@@ -15,3 +15,5 @@
 .old-liking {display:block;font-weight:400}
 .food-line {align-items:center}
 .food-line strong {grid-column:auto}
+
+.meal th[scope="row"]{width:31%}.meal th[scope="col"]:last-child,.meal td.recipe{text-align:left}.meal td.recipe{line-height:1.6}.recipe strong{font-weight:600}.meal p.texture{margin-top:8px;font-size:.92rem}
