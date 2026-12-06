@@ -19,7 +19,7 @@ let invite = new URLSearchParams(location.hash.slice(1)).get('invite');
 let epoch = 0;
 let saving = false;
 let connected = false;
-let readId = 0;
+let fetchingEpoch = null;
 let localWarning = '';
 const validKey = key => /^[a-f0-9]{64}$/.test(key || '');
 
@@ -117,13 +117,16 @@ async function api(path, body, auth=token) {
   const headers={};
   if(auth)headers.Authorization='Bearer '+auth;
   if(body)headers['Content-Type']='application/json';
-  let response;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  let response, data;
   try {
     response=await fetch(apiOrigin+path,{method:body?'POST':'GET',headers,
       body:body?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit',
-      signal:AbortSignal.timeout(12000)});
+      signal:controller.signal});
+    data=await response.json();
   } catch {throw Error('连接失败，请检查网络后重试。');}
-  const data=await response.json();
+  finally {clearTimeout(timeout);}
   if(!response.ok)throw Error(data.error || '请求未完成，请重试。');
   return data;
 }
@@ -132,20 +135,23 @@ function nextOpen() {
   selected=m?Number(m.dataset.day):1;
 }
 async function refresh(move=false) {
-  if(!token || saving)return;
-  const version=epoch, request=++readId;
+  if(!token || saving || fetchingEpoch===epoch)return;
+  const version=epoch;
+  fetchingEpoch=version;
   try {
     const data=await api('/state');
-    if(version!==epoch || request!==readId)return;
+    if(version!==epoch)return;
     records.clear();
     data.entries.forEach(row=>records.set(keyOf(row.day,row.food,row.field),row.value));
     nickname=data.name;connected=true;
     $('sync-status').textContent='家庭进度已同步';
     if(move)nextOpen();
   } catch(e) {
-    if(version!==epoch || request!==readId)return;
+    if(version!==epoch)return;
     connected=false;
     $('sync-status').textContent=e.message+' 将自动重试。';
+  } finally {
+    if(fetchingEpoch===version)fetchingEpoch=null;
   }
   render();
 }
@@ -155,7 +161,7 @@ async function writeEntry(day,food,field,value){
   if(!token){
     if(!remember(prefix+'entry:'+key,value)) localWarning='浏览器限制了保存，本次记录仅在此页有效。';
     records.set(key,value);
-    $('sync-status').textContent=localWarning || '已保存到当前浏览器';
+    $('sync-status').textContent=localWarning || '仅保存在本机。要共享进度，请加入同一个家庭。';
     render();return;
   }
   const version=++epoch;
@@ -236,7 +242,7 @@ $('next').onclick=()=>{selected++;render();};
 document.querySelectorAll('#navigator,.done-control,.paging').forEach(el=>{el.hidden=false;});
 buildMenus();loadLocal();nextOpen();
 const saved=getStored(memberKey);
-if(validKey(saved)){token=saved;records.clear();}
+if(validKey(saved)){token=saved;records.clear();$('sync-status').textContent='正在读取家庭进度…';}
 if(invite){
   $('login-panel').open=true;
   $('account-status').textContent=token?'已登录。若要接受另一家庭的邀请，请先退出。':'输入称呼，接受邀请后即可与家人共用记录。';
